@@ -1,0 +1,61 @@
+# Devrious
+
+> Devrious is a Colombo, Sri Lanka software engineering studio designing and building editorial websites, custom business software, REST APIs, AI systems, cybersecurity audits, and ready-to-deploy POS/ERP platforms.
+
+Founded in 2024 by Savindu Shiranjaya and Rangana Munasinghe, Devrious builds with React, Django REST Framework, and MySQL on Google Cloud (GCP), Oracle Cloud (OCI), AWS, and Cloudflare, backed by automated PyTest and Selenium testing and long-term post-launch support.
+
+## Core Pages
+- [Home](https://www.devrious.lk/): Studio overview, services, live client site previews, and case studies
+- [Services](https://www.devrious.lk/services): Custom web, software, API, and AI engineering capabilities
+- [Cyber Security Services](https://www.devrious.lk/cyber-security): VAPT, application security, infrastructure hardening, DFIR, and ISO 27001 compliance
+- [Pre-Built Systems](https://www.devrious.lk/pre-builts): Twelve ready-to-deploy POS, ERP, CMS, management, and e-commerce systems
+- [Portfolio](https://www.devrious.lk/portfolio): Shipped websites, rental platforms, production systems, and APIs
+- [About Devrious](https://www.devrious.lk/about): Studio story, principles, and technology philosophy
+- [Contact](https://www.devrious.lk/contact): Project consultation form, studio address in Maharagama, Colombo, phone, and WhatsApp
+
+## Engineering Services
+- [Custom Web Development](https://www.devrious.lk/services/custom-web-development): Fast, search-ready websites and web apps engineered around conversion
+- [Custom Software Development](https://www.devrious.lk/services/custom-software-development): Operational systems tailored to factory floors, front desks, and internal workflows
+- [API Development](https://www.devrious.lk/services/api-development): Documented REST APIs connecting business systems, payment gateways, and field hardware
+- [AI Assistants & Tools](https://www.devrious.lk/services/ai-assistants-and-tools): Customer-facing and internal AI assistants grounded in business documents
+- [AI Systems & AI Development](https://www.devrious.lk/services/ai-systems-and-ai-development): Forecasting, automation pipelines, and custom ML workflows
+
+## Cyber Security Services
+- [Vulnerability Assessment & Penetration Testing (VAPT)](https://www.devrious.lk/cyber-security/vulnerability-assessment-penetration-testing-vapt): Ethical hacking and scanning across web platforms, APIs, and authentication flows
+- [Web & Application Security Testing](https://www.devrious.lk/cyber-security/web-application-security-testing): Application audits for web, mobile, APIs, payment gateways, and source code
+- [Server, Network & Cloud Security](https://www.devrious.lk/cyber-security/server-network-cloud-security): Hardening servers, firewalls, cloud IAM, internal networks, and Wi-Fi
+- [Digital Forensics & Incident Response](https://www.devrious.lk/cyber-security/digital-forensics-incident-response): Containment, root-cause investigation, malware analysis, and evidence preservation
+- [Cybersecurity Compliance & Risk Management](https://www.devrious.lk/cyber-security/cybersecurity-compliance-risk-management): IT risk assessments, ISO 27001 ISMS readiness, policies, and BCP/DR reviews
+
+## Pre-Built Software Solutions
+- [Sale & Rental POS System](https://www.devrious.lk/pre-builts/sale-and-rental-pos-system): Dual-mode retail and equipment rental POS (from LKR 135,000)
+- [Gym POS & Membership System](https://www.devrious.lk/pre-builts/gym-pos-membership-system): Membership plans, QR/RFID check-ins, and studio POS (from LKR 120,000)
+- [Pharmacy POS System](https://www.devrious.lk/pre-builts/pharmacy-pos-system): Barcode counter billing, batch expiry tracking, and prescription logs (from LKR 85,000)
+- [Tuition Institute Management & POS](https://www.devrious.lk/pre-builts/tuition-institute-management-pos): Enrolments, student card attendance, and parent alerts (from LKR 95,000)
+- [Grocery Shop POS](https://www.devrious.lk/pre-builts/grocery-shop-pos): Weight-based pricing, barcode billing, and customer credit tabs (from LKR 85,000)
+- [Mid-Level Supermarket POS](https://www.devrious.lk/pre-builts/mid-level-supermarket-pos): Multi-lane checkout, loyalty points, and warehouse GRNs (from LKR 125,000)
+- [ERP System](https://www.devrious.lk/pre-builts/erp-system): Procurement, multi-warehouse inventory, invoicing, and HR/payroll (from LKR 250,000)
+- [Hotel Management System](https://www.devrious.lk/pre-builts/hotel-management-system): Room availability calendar, check-in/out, and housekeeping (from LKR 180,000)
+- [Fleet Management System](https://www.devrious.lk/pre-builts/fleet-management-system): Vehicle registry, trip dispatch, fuel logs, and maintenance schedules (from LKR 120,000)
+- [Social Media Management System](https://www.devrious.lk/pre-builts/social-media-management-system): Content calendar, scheduling queues, approvals, and analytics (from LKR 125,000)
+- [Content Management System (CMS)](https://www.devrious.lk/pre-builts/content-management-system-cms): Visual page builder, structured collections, SEO controls, and REST APIs (from LKR 90,000)
+- [FlexCore E-Commerce Template](https://www.devrious.lk/pre-builts/flexcore-e-commerce-template): Responsive storefront with filters, coupons, and order tracking (from LKR 75,000)
+
+## Selected Portfolio
+- [Arrow Ventures](https://www.devrious.lk/portfolio/arrow-ventures): Electric mobility e-commerce platform
+- [Universal Tool Depot](https://www.devrious.lk/portfolio/universal-tool-depot): Construction tools e-commerce and equipment rental platform
+- [Thilaka Ayurveda](https://www.devrious.lk/portfolio/thilaka-ayurveda): Heritage brand website and digital product catalogue
+- [Avenor Apparel](https://www.devrious.lk/portfolio/avenor-apparel): Corporate B2B apparel manufacturing website
+- [Zevora Custom](https://www.devrious.lk/portfolio/zevora-custom): Custom team apparel brand site and quote request system
+- [Rising Sun Residences AMS](https://www.devrious.lk/portfolio/rising-sun-residences-ams): Accommodation management system for long-term rentals
+- [Smart Metro Tech](https://www.devrious.lk/portfolio/smart-metro-tech): REST API platform for bus ticketing machine synchronization
+- [Avenor Apparel Production System](https://www.devrious.lk/portfolio/avenor-apparel-production-system): Clothing production, raw material inventory, and costing system
+- [Smart Part and Fly](https://www.devrious.lk/portfolio/smart-part-and-fly): Airport car parking reservation REST API
+
+## Optional
+- [Full Studio Documentation](https://www.devrious.lk/llms-full.txt): Detailed breakdown of services, pre-built system features, portfolio case studies, and contact information
+- [Agentic Resource Discovery Manifest](https://www.devrious.lk/.well-known/ard.json): ARD JSON catalog of Devrious services, products, and resources
+- [Privacy Policy](https://www.devrious.lk/legal/privacy-policy): How Devrious handles personal information
+- [Terms & Conditions](https://www.devrious.lk/legal/terms-and-conditions): Terms governing devrious.lk and studio services
+- [Refund Policy](https://www.devrious.lk/legal/refund-policy): Refund and cancellation terms for services and pre-built systems
+- [Cookie Policy](https://www.devrious.lk/legal/cookie-policy): How cookies are used on devrious.lk

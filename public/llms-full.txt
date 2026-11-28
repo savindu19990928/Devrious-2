@@ -1,0 +1,68 @@
+# Devrious — Complete Studio & Product Documentation
+
+> Devrious is a software engineering studio in Colombo, Sri Lanka building design-led websites, custom business software, REST APIs, AI systems, cybersecurity audits, and ready-to-deploy POS/ERP platforms.
+
+## Studio Overview
+- Founded: 2024 in Colombo, Sri Lanka
+- Leadership: Savindu Shiranjaya (Co-Founder & Technical Lead) and Rangana Munasinghe (Co-Founder & Operations Lead)
+- Clients served: Sri Lanka (LK) & United Kingdom (UK)
+- Address: 161/6, Old Kottawa Road, Navinna, Maharagama, Colombo, Sri Lanka
+- Phone / WhatsApp: +94 70 661 1936 | [Message on WhatsApp](https://wa.me/94706611936)
+- Email: info@devrious.lk
+- Website: [Devrious Home](https://www.devrious.lk/)
+
+## Core Technology Stack
+- Build: Django REST Framework (DRF), React JS, MySQL
+- Cloud & Edge: Google Cloud (GCP), Oracle Cloud (OCI), Amazon Web Services (AWS), Cloudflare
+- Search Visibility: Google Search Console, SEMrush
+- Automated Testing: PyTest, Selenium
+
+## Engineering Services
+- [Custom Web Development](https://www.devrious.lk/services/custom-web-development): Corporate websites, brand sites, and web apps engineered for speed, search visibility, and conversion with React JS, Django REST Framework, and Cloudflare.
+- [Custom Software Development](https://www.devrious.lk/services/custom-software-development): Workflow-mapped business systems with role-based access, live order/stock visibility, executive dashboards, and automated testing.
+- [API Development](https://www.devrious.lk/services/api-development): Documented REST APIs with authentication, payment integrations, partner endpoints, and automated PyTest verification.
+- [AI Assistants & Tools](https://www.devrious.lk/services/ai-assistants-and-tools): Website customer assistants and internal workflow tools grounded in your documents with human hand-over.
+- [AI Systems & AI Development](https://www.devrious.lk/services/ai-systems-and-ai-development): Data pipelines, forecasting models, and automated decisioning built on business data.
+
+## Cyber Security Services
+- [Vulnerability Assessment & Penetration Testing (VAPT)](https://www.devrious.lk/cyber-security/vulnerability-assessment-penetration-testing-vapt): Ethical hacking simulations and reconnaissance across web platforms, APIs, and authentication flows (OWASP Top 10, PTES).
+- [Web & Application Security Testing](https://www.devrious.lk/cyber-security/web-application-security-testing): Application audits covering websites, backend APIs, Android/iOS apps, payment gateways, and secure code reviews (OWASP ASVS, MASVS).
+- [Server, Network & Cloud Security](https://www.devrious.lk/cyber-security/server-network-cloud-security): Configuration reviews for servers, firewalls, cloud IAM posture, network segmentation, and wireless security (CIS Benchmarks).
+- [Digital Forensics & Incident Response](https://www.devrious.lk/cyber-security/digital-forensics-incident-response): Malware investigations, unauthorized access triage, email forensics, data recovery, and evidence preservation.
+- [Cybersecurity Compliance & Risk Management](https://www.devrious.lk/cyber-security/cybersecurity-compliance-risk-management): IT risk assessments, ISO/IEC 27001 ISMS readiness, security policy development, and BCP/DR reviews.
+
+## Pre-Built Software Solutions
+
+All 12 systems include role-based user management, multi-branch support, real-time PDF/Excel analytics, multi-method invoicing and tax support, encrypted cloud backups with audit trails, and smart operational alerts.
+
+- [Sale & Rental POS System](https://www.devrious.lk/pre-builts/sale-and-rental-pos-system) — Starting at LKR 135,000 (Best for equipment, costume & rental shops): Unified retail sales and rental checkout, live availability calendar, security deposits and late fees, QR/barcode asset tracking, and maintenance logs.
+- [Gym POS & Membership System](https://www.devrious.lk/pre-builts/gym-pos-membership-system) — Starting at LKR 120,000 (Best for gyms & fitness studios): Flexible memberships and freezes, QR/RFID member check-ins, front-desk supplement POS, trainer commissions, and cross-branch sync.
+- [Pharmacy POS System](https://www.devrious.lk/pre-builts/pharmacy-pos-system) — Starting at LKR 85,000 (Best for pharmacies): High-speed barcode billing, batch-wise expiry alerts, prescription refill history, supplier GRNs, and pharmacist sign-off trails.
+- [Tuition Institute Management & POS](https://www.devrious.lk/pre-builts/tuition-institute-management-pos) — Starting at LKR 95,000 (Best for tuition institutes): Student enrolments, class-fee billing, QR/barcode gate attendance, automated parent SMS/WhatsApp alerts, and lecturer payout splits.
+- [Grocery Shop POS](https://www.devrious.lk/pre-builts/grocery-shop-pos) — Starting at LKR 85,000 (Best for grocery shops): Quick-key counter billing, weighing-scale pricing, cashier shift reconciliation, customer credit tabs, and low-stock reorder lists.
+- [Mid-Level Supermarket POS](https://www.devrious.lk/pre-builts/mid-level-supermarket-pos) — Starting at LKR 125,000 (Best for supermarkets): Multi-lane checkout, basket hold/resume, central SKU master, supervisor PIN overrides, loyalty points, and multi-branch stock transfers.
+- [ERP System](https://www.devrious.lk/pre-builts/erp-system) — Starting at LKR 250,000 (Best for growing businesses): Unified procurement, multi-warehouse stock, quotation-to-invoice ledgers, payroll summaries, and multi-level approvals.
+- [Hotel Management System](https://www.devrious.lk/pre-builts/hotel-management-system) — Starting at LKR 180,000 (Best for hotels & stays): Room-availability calendar, seasonal pricing tiers, fast guest folios, housekeeping boards, and restaurant POS charge posting.
+- [Fleet Management System](https://www.devrious.lk/pre-builts/fleet-management-system) — Starting at LKR 120,000 (Best for fleet operators): Vehicle compliance registry, trip dispatch, fuel and odometer tracking, workshop maintenance logs, and multi-depot coordination.
+- [Social Media Management System](https://www.devrious.lk/pre-builts/social-media-management-system) — Starting at LKR 125,000 (Best for brands & agencies): Shared visual calendar, multi-account scheduling, client approval flows, tagged asset library, and campaign analytics.
+- [Content Management System (CMS)](https://www.devrious.lk/pre-builts/content-management-system-cms) — Starting at LKR 90,000 (Best for brands, publishers & teams): Visual page builder, scheduled publishing and rollback history, on-page SEO controls, WebP media library, and headless REST API endpoints.
+- [FlexCore E-Commerce Template](https://www.devrious.lk/pre-builts/flexcore-e-commerce-template) — Starting at LKR 75,000 (Best for online stores): Responsive storefront with filters and variants, flash deals and coupons, payment gateway readiness, order tracking, and dispatch control.
+
+## Portfolio Case Studies
+- [Arrow Ventures](https://www.devrious.lk/portfolio/arrow-ventures): Electric mobility e-commerce platform for electric bicycles, components, spare parts, and accessories.
+- [Universal Tool Depot](https://www.devrious.lk/portfolio/universal-tool-depot): Dual-mode e-commerce and equipment rental platform with availability calendars, security deposits, and islandwide delivery.
+- [Thilaka Ayurveda](https://www.devrious.lk/portfolio/thilaka-ayurveda): Heritage brand website and digital herbal product catalogue for Ruwanwella's Est. 1982 Ayurvedic shop (Client Rep: Mr. Tharindu Jayathilaka).
+- [Avenor Apparel](https://www.devrious.lk/portfolio/avenor-apparel): Corporate B2B apparel manufacturing website for export partners and buyers (Client Rep: Mr. Hirun Mansara).
+- [Zevora Custom](https://www.devrious.lk/portfolio/zevora-custom): Expressive teamwear brand website with an integrated custom apparel quote request flow (Client Rep: Mr. Hirun Mansara).
+- [Rising Sun Residences AMS](https://www.devrious.lk/portfolio/rising-sun-residences-ams): Accommodation Management System for Rising Sun Residences streamlining rooms, tenants, rental agreements, payments, and live occupancy (Client Rep: Mr. Thiranda Athukorala).
+- [Smart Metro Tech](https://www.devrious.lk/portfolio/smart-metro-tech): Centralized REST API platform for field bus ticketing machine authentication and over-the-air route synchronization (Client Rep: Mr. Thushara Weerapperuma).
+- [Avenor Apparel Production System](https://www.devrious.lk/portfolio/avenor-apparel-production-system): Clothing production management system tracking raw material intake, consumption, manufacturing costs, and fulfillment (Client Rep: Mr. Hirun Mansara).
+- [Smart Part and Fly](https://www.devrious.lk/portfolio/smart-part-and-fly): Backend REST API and slot availability engine for airport car parking reservations.
+
+## Legal & Discovery
+- [Privacy Policy](https://www.devrious.lk/legal/privacy-policy)
+- [Terms & Conditions](https://www.devrious.lk/legal/terms-and-conditions)
+- [Refund and Cancellation Policy](https://www.devrious.lk/legal/refund-policy)
+- [Cookie Policy](https://www.devrious.lk/legal/cookie-policy)
+- [LLM Summary](https://www.devrious.lk/llms.txt)
+- [ARD Manifest](https://www.devrious.lk/.well-known/ard.json)
