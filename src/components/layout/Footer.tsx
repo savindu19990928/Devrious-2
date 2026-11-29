@@ -1,11 +1,16 @@
 import { Link } from 'react-router-dom';
 import { Logo } from './Logo';
-import { companyLinks, contact, legalLinks } from '../../data/devrious';
-import { products } from '../../data/products';
-import { services } from '../../data/services';
+import { companyLinks, contact, footerProductLinks, footerServiceLinks, legalLinks } from '../../data/devrious';
+import { prefetchRoute } from '../../utils/routePrefetch';
 
 const linkClass =
   'text-sm sm:text-[15px] text-white/60 transition-colors duration-150 hover:text-white focus-visible:outline-none focus-visible:underline';
+
+const prefetchProps = (to: string) => ({
+  onMouseEnter: () => prefetchRoute(to),
+  onFocus: () => prefetchRoute(to),
+  onTouchStart: () => prefetchRoute(to)
+});
 
 export function Footer() {
   return (
@@ -40,7 +45,7 @@ export function Footer() {
               <ul className="mt-4 flex flex-col gap-2.5 sm:mt-5 sm:gap-3">
                 {companyLinks.map((link) => (
                   <li key={link.label}>
-                    <Link to={link.to} className={linkClass}>
+                    <Link to={link.to} className={linkClass} {...prefetchProps(link.to)}>
                       {link.label}
                     </Link>
                   </li>
@@ -51,10 +56,10 @@ export function Footer() {
             <nav aria-label="Services" className="lg:col-span-3">
               <h2 className="text-sm font-semibold text-white">Services</h2>
               <ul className="mt-4 flex flex-col gap-2.5 sm:mt-5 sm:gap-3">
-                {services.map((service) => (
-                  <li key={service.slug}>
-                    <Link to={`/services/${service.slug}`} className={linkClass}>
-                      {service.title}
+                {footerServiceLinks.map((service) => (
+                  <li key={service.to}>
+                    <Link to={service.to} className={linkClass} {...prefetchProps(service.to)}>
+                      {service.label}
                     </Link>
                   </li>
                 ))}
@@ -64,15 +69,15 @@ export function Footer() {
             <nav aria-label="Pre Builts" className="sm:col-span-2 lg:col-span-3">
               <h2 className="text-sm font-semibold text-white">Pre Builts</h2>
               <ul className="mt-4 grid gap-2.5 sm:mt-5 sm:grid-cols-2 sm:gap-3 lg:grid-cols-1">
-                {products.slice(0, 6).map((product) => (
-                  <li key={product.slug}>
-                    <Link to={`/pre-builts/${product.slug}`} className={linkClass}>
-                      {product.name}
+                {footerProductLinks.map((product) => (
+                  <li key={product.to}>
+                    <Link to={product.to} className={linkClass} {...prefetchProps(product.to)}>
+                      {product.label}
                     </Link>
                   </li>
                 ))}
                 <li>
-                  <Link to="/pre-builts" className="text-sm font-semibold text-jade hover:text-white sm:text-[15px]">
+                  <Link to="/pre-builts" className="text-sm font-semibold text-jade hover:text-white sm:text-[15px]" {...prefetchProps('/pre-builts')}>
                     View all systems
                   </Link>
                 </li>
@@ -92,6 +97,7 @@ export function Footer() {
                 <li key={link.to}>
                   <Link
                     to={link.to}
+                    {...prefetchProps(link.to)}
                     className="text-xs text-white/50 transition-colors duration-150 hover:text-white focus-visible:outline-none focus-visible:underline sm:text-sm">
                     {link.label}
                   </Link>

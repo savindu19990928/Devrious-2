@@ -62,7 +62,7 @@ export const products: Product[] = [
     priceLkr: 135000,
     category: 'POS',
     icon: Repeat2Icon,
-    image: '/prebuilds/sale-rental-pos.jpg',
+    image: '/prebuilds/sale-rental-pos.webp',
     summary:
       'Dual-mode point-of-sale for businesses that both sell and rent items — managing bookings, security deposits, return dates, late fees and retail checkout in one place.',
     bestFor: 'Equipment, costume & rental shops',
@@ -81,7 +81,7 @@ export const products: Product[] = [
     priceLkr: 120000,
     category: 'POS',
     icon: DumbbellIcon,
-    image: '/prebuilds/gym-pos.jpg',
+    image: '/prebuilds/gym-pos.webp',
     summary: 'Point-of-sale and membership management in one system, built for gyms and fitness studios.',
     bestFor: 'Gyms & fitness studios',
     features: [
@@ -99,7 +99,7 @@ export const products: Product[] = [
     priceLkr: 85000,
     category: 'POS',
     icon: PillIcon,
-    image: '/prebuilds/pharmacy-pos.jpg',
+    image: '/prebuilds/pharmacy-pos.webp',
     summary: 'A point-of-sale system designed around the counter of a pharmacy.',
     bestFor: 'Pharmacies',
     features: [
@@ -117,7 +117,7 @@ export const products: Product[] = [
     priceLkr: 95000,
     category: 'Management',
     icon: GraduationCapIcon,
-    image: '/prebuilds/tuition-pos.jpg',
+    image: '/prebuilds/tuition-pos.webp',
     summary: 'Institute management and point-of-sale together, for tuition classes and education centres.',
     bestFor: 'Tuition institutes',
     features: [
@@ -135,7 +135,7 @@ export const products: Product[] = [
     priceLkr: 85000,
     category: 'POS',
     icon: ShoppingBasketIcon,
-    image: '/prebuilds/grocery-pos.jpg',
+    image: '/prebuilds/grocery-pos.webp',
     summary: 'A point-of-sale system sized for neighbourhood grocery shops.',
     bestFor: 'Grocery shops',
     features: [
@@ -153,7 +153,7 @@ export const products: Product[] = [
     priceLkr: 125000,
     category: 'POS',
     icon: ShoppingCartIcon,
-    image: '/prebuilds/supermarket-pos.jpg',
+    image: '/prebuilds/supermarket-pos.webp',
     summary: 'A point-of-sale system for mid-level supermarkets with busier counters.',
     bestFor: 'Supermarkets',
     features: [
@@ -171,7 +171,7 @@ export const products: Product[] = [
     priceLkr: 250000,
     category: 'ERP',
     icon: WarehouseIcon,
-    image: '/prebuilds/erp-system.jpg',
+    image: '/prebuilds/erp-system.webp',
     summary: 'An enterprise resource planning system to run your operations from one place.',
     bestFor: 'Growing businesses',
     features: [
@@ -189,7 +189,7 @@ export const products: Product[] = [
     priceLkr: 180000,
     category: 'Management',
     icon: BedDoubleIcon,
-    image: '/prebuilds/hotel-management.jpg',
+    image: '/prebuilds/hotel-management.webp',
     summary: 'Management software for hotels and guest accommodation.',
     bestFor: 'Hotels & stays',
     features: [
@@ -207,7 +207,7 @@ export const products: Product[] = [
     priceLkr: 120000,
     category: 'Management',
     icon: TruckIcon,
-    image: '/prebuilds/fleet-management.jpg',
+    image: '/prebuilds/fleet-management.webp',
     summary: 'Management software for businesses running a fleet of vehicles.',
     bestFor: 'Fleet operators',
     features: [
@@ -225,7 +225,7 @@ export const products: Product[] = [
     priceLkr: 125000,
     category: 'Marketing',
     icon: MegaphoneIcon,
-    image: '/prebuilds/social-media-management.jpg',
+    image: '/prebuilds/social-media-management.webp',
     summary: 'Manage your social media presence from a single system.',
     bestFor: 'Brands & agencies',
     features: [
@@ -243,7 +243,7 @@ export const products: Product[] = [
     priceLkr: 90000,
     category: 'CMS',
     icon: LayoutTemplateIcon,
-    image: '/prebuilds/cms-system.jpg',
+    image: '/prebuilds/cms-system.webp',
     summary:
       'A fast, flexible content management system for publishing pages, blogs, media galleries and SEO metadata without touching code.',
     bestFor: 'Brands, publishers & teams',
@@ -262,7 +262,7 @@ export const products: Product[] = [
     priceLkr: 75000,
     category: 'E-Commerce',
     icon: StoreIcon,
-    image: '/prebuilds/flexcore-ecommerce.jpg',
+    image: '/prebuilds/flexcore-ecommerce.webp',
     summary: 'An e-commerce template to launch your online store faster.',
     bestFor: 'Online stores',
     features: [

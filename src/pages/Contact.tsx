@@ -37,7 +37,7 @@ export function Contact() {
       <PageHero
         immersive
         eyebrow="Contact · We reply within one business day"
-        bannerImage="/banners/contact-banner.jpg"
+        bannerImage="/banners/contact-banner.webp"
         titleLines={[
           'Let’s build',
           'something',
@@ -61,14 +61,12 @@ export function Contact() {
                     href={m.href}
                     target={m.external ? '_blank' : undefined}
                     rel={m.external ? 'noopener noreferrer' : undefined}
-                    className={`group flex items-center gap-3.5 rounded-3xl border p-4 transition-[transform,box-shadow,border-color] duration-200 ease-out hover:-translate-y-0.5 hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand sm:gap-4 sm:p-5 ${
-                      m.highlight ? 'border-jade/40 bg-jade-light' : 'border-line bg-white'
-                    }`}>
+                    className={`group flex items-center gap-3.5 rounded-3xl border p-4 transition-[transform,box-shadow,border-color] duration-200 ease-out hover:-translate-y-0.5 hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand sm:gap-4 sm:p-5 ${m.highlight ? 'border-jade/40 bg-jade-light' : 'border-line bg-white'
+                      }`}>
                     <span
                       aria-hidden="true"
-                      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl sm:h-12 sm:w-12 ${
-                        m.highlight ? 'bg-jade text-ink' : 'bg-canvas text-brand'
-                      }`}>
+                      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl sm:h-12 sm:w-12 ${m.highlight ? 'bg-jade text-ink' : 'bg-canvas text-brand'
+                        }`}>
                       {m.icon}
                     </span>
                     <span className="min-w-0 flex-1">

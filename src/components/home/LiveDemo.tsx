@@ -26,7 +26,6 @@ export function LiveDemo() {
     const mobileMq = window.matchMedia('(max-width: 639px)');
     const tabletMq = window.matchMedia('(max-width: 1023px)');
     const sync = () => setDevice(getResponsiveDevice());
-    sync();
     mobileMq.addEventListener('change', sync);
     tabletMq.addEventListener('change', sync);
     return () => {

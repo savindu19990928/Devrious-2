@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useMemo, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import type { Currency } from '../types/content';
 import { DEFAULT_LKR_PER_USD, FRANKFURTER_USD_LKR_URL } from '../utils/currency';
@@ -20,32 +20,56 @@ interface CurrencyContextValue {
   isLiveRate: boolean;
 }
 
-const CurrencyContext = createContext<CurrencyContextValue | null>(null);
+interface InternalCurrencyContextValue extends CurrencyContextValue {
+  ensureLiveRate: () => void;
+}
+
+const CurrencyContext = createContext<InternalCurrencyContextValue | null>(null);
+
+function parseCachedRate(raw: string | null): { rate: number; date: string | null; isLive: boolean } | null {
+  if (!raw) return null;
+  const parsed = JSON.parse(raw) as Partial<CachedRate>;
+  const isFresh =
+    typeof parsed.fetchedAt === 'number' &&
+    Date.now() - parsed.fetchedAt < RATE_TTL_MS &&
+    typeof parsed.rate === 'number' &&
+    Number.isFinite(parsed.rate) &&
+    parsed.rate > 0;
+  if (isFresh && parsed.rate) {
+    return {
+      rate: parsed.rate,
+      date: typeof parsed.date === 'string' ? parsed.date : null,
+      isLive: true
+    };
+  }
+  return null;
+}
 
 function readCachedRate(): { rate: number; date: string | null; isLive: boolean } {
-  try {
-    const raw = window.sessionStorage.getItem(RATE_STORAGE_KEY);
-    if (!raw) {
-      return { rate: DEFAULT_LKR_PER_USD, date: null, isLive: false };
+  for (const storageKind of ['localStorage', 'sessionStorage'] as const) {
+    try {
+      const hit = parseCachedRate(window[storageKind].getItem(RATE_STORAGE_KEY));
+      if (hit) return hit;
+    } catch {
+      // Ignore storage access errors and continue to next store or default.
     }
-    const parsed = JSON.parse(raw) as Partial<CachedRate>;
-    const isFresh =
-      typeof parsed.fetchedAt === 'number' &&
-      Date.now() - parsed.fetchedAt < RATE_TTL_MS &&
-      typeof parsed.rate === 'number' &&
-      Number.isFinite(parsed.rate) &&
-      parsed.rate > 0;
-    if (isFresh && parsed.rate) {
-      return {
-        rate: parsed.rate,
-        date: typeof parsed.date === 'string' ? parsed.date : null,
-        isLive: true
-      };
-    }
-  } catch {
-    // Ignore storage errors and fall back to default rate.
   }
   return { rate: DEFAULT_LKR_PER_USD, date: null, isLive: false };
+}
+
+function writeCachedRate(payload: CachedRate): void {
+  const serialized = JSON.stringify(payload);
+  try {
+    window.localStorage.setItem(RATE_STORAGE_KEY, serialized);
+    return;
+  } catch {
+    // Fall back to sessionStorage when localStorage is unavailable.
+  }
+  try {
+    window.sessionStorage.setItem(RATE_STORAGE_KEY, serialized);
+  } catch {
+    // Ignore storage quota / privacy mode errors.
+  }
 }
 
 export function CurrencyProvider({ children }: { children: ReactNode }) {
@@ -56,9 +80,21 @@ export function CurrencyProvider({ children }: { children: ReactNode }) {
       : { rate: DEFAULT_LKR_PER_USD, date: null, isLive: false }
   );
 
+  const isLiveRef = useRef(rateInfo.isLive);
+  const inFlightRef = useRef(false);
+  const abortRef = useRef<AbortController | null>(null);
+
   useEffect(() => {
-    if (rateInfo.isLive) return;
+    return () => {
+      abortRef.current?.abort();
+    };
+  }, []);
+
+  const ensureLiveRate = useCallback(() => {
+    if (isLiveRef.current || inFlightRef.current || typeof window === 'undefined') return;
+    inFlightRef.current = true;
     const controller = new AbortController();
+    abortRef.current = controller;
 
     fetch(FRANKFURTER_USD_LKR_URL, { signal: controller.signal })
       .then((res) => {
@@ -68,31 +104,32 @@ export function CurrencyProvider({ children }: { children: ReactNode }) {
       .then((data) => {
         if (typeof data?.rate === 'number' && Number.isFinite(data.rate) && data.rate > 0) {
           const date = typeof data.date === 'string' ? data.date : null;
+          isLiveRef.current = true;
           setRateInfo({ rate: data.rate, date, isLive: true });
-          try {
-            const payload: CachedRate = { rate: data.rate, date, fetchedAt: Date.now() };
-            window.sessionStorage.setItem(RATE_STORAGE_KEY, JSON.stringify(payload));
-          } catch {
-            // Ignore storage quota / privacy mode errors.
-          }
+          writeCachedRate({ rate: data.rate, date, fetchedAt: Date.now() });
         }
       })
       .catch(() => {
         // Retain fallback rate silently on network failure or abort.
+      })
+      .finally(() => {
+        if (abortRef.current === controller) {
+          abortRef.current = null;
+        }
+        inFlightRef.current = false;
       });
+  }, []);
 
-    return () => controller.abort();
-  }, [rateInfo.isLive]);
-
-  const value = useMemo(
+  const value = useMemo<InternalCurrencyContextValue>(
     () => ({
       currency,
       setCurrency,
       lkrPerUsd: rateInfo.rate,
       rateDate: rateInfo.date,
-      isLiveRate: rateInfo.isLive
+      isLiveRate: rateInfo.isLive,
+      ensureLiveRate
     }),
-    [currency, rateInfo]
+    [currency, rateInfo, ensureLiveRate]
   );
 
   return <CurrencyContext.Provider value={value}>{children}</CurrencyContext.Provider>;
@@ -101,5 +138,8 @@ export function CurrencyProvider({ children }: { children: ReactNode }) {
 export function useCurrency(): CurrencyContextValue {
   const ctx = useContext(CurrencyContext);
   if (!ctx) throw new Error('useCurrency must be used inside CurrencyProvider');
+  useEffect(() => {
+    ctx.ensureLiveRate();
+  }, [ctx]);
   return ctx;
 }

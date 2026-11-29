@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { ChangeEvent, FormEvent } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import emailjs from '@emailjs/browser';
 import { EMAILJS_CONFIG } from '../config/emailjs';
 import { services } from '../data/services';
 import { cyberSecurityServices } from '../data/cyberSecurity';
@@ -148,6 +147,7 @@ export function useContactForm() {
       }
 
       try {
+        const { default: emailjs } = await import('@emailjs/browser');
         await emailjs.send(EMAILJS_CONFIG.serviceId, EMAILJS_CONFIG.templateId, templateParams, {
           publicKey: EMAILJS_CONFIG.publicKey
         });

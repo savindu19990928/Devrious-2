@@ -19,7 +19,11 @@ export function ProductPreview({ product, size = 'md' }: ProductPreviewProps) {
       <img
         src={product.image}
         alt={`${product.name} preview`}
+        width={960}
+        height={600}
         loading={lg ? 'eager' : 'lazy'}
+        decoding="async"
+        {...(lg ? ({ fetchpriority: 'high' } as object) : {})}
         className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
       />
       <div

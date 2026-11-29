@@ -4,6 +4,7 @@ import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion
 import { ArrowUpRightIcon, LockIcon } from 'lucide-react';
 import { ProjectDevices } from '../portfolio/ProjectDevices';
 import { formatProjectHost } from '../../utils/url';
+import { getImageDimensions, webpSrcSet } from '../../utils/responsiveImage';
 
 interface ShowcaseTileProps {
   to: string;
@@ -18,6 +19,30 @@ interface ShowcaseTileProps {
   className?: string;
 }
 
+function ParallaxTileImage({ image }: { image: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
+  const y = useTransform(scrollYProgress, [0, 1], ['-6%', '6%']);
+  const { width, height } = getImageDimensions(image, { width: 1440, height: 860 });
+
+  return (
+    <motion.div ref={ref} style={{ y: reduce ? 0 : y }} className="absolute -inset-y-[8%] inset-x-0">
+      <img
+        src={image}
+        srcSet={webpSrcSet(image, 720, width)}
+        sizes="(max-width: 768px) 92vw, 640px"
+        width={width}
+        height={height}
+        alt=""
+        loading="lazy"
+        decoding="async"
+        className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.04]"
+      />
+    </motion.div>
+  );
+}
+
 export function ShowcaseTile({
   to,
   image,
@@ -30,15 +55,10 @@ export function ShowcaseTile({
   confidentialUi = false,
   className = ''
 }: ShowcaseTileProps) {
-  const ref = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
-  const y = useTransform(scrollYProgress, [0, 1], ['-6%', '6%']);
   const hasDevices = Boolean(desktopImage);
 
   return (
     <div
-      ref={ref}
       className={`group relative overflow-hidden rounded-[20px] bg-wine-deep sm:rounded-[22px] ${hasDevices ? 'flex flex-col justify-between' : ''} ${className}`}>
       {hasDevices && desktopImage ? (
         <ProjectDevices
@@ -51,13 +71,7 @@ export function ShowcaseTile({
           layout="tile"
         />
       ) : (
-        <motion.div style={{ y: reduce ? 0 : y }} className="absolute -inset-y-[8%] inset-x-0">
-          <img
-            src={image}
-            alt=""
-            className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.04]"
-          />
-        </motion.div>
+        <ParallaxTileImage image={image} />
       )}
 
       <Link

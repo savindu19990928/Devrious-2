@@ -9,7 +9,7 @@ export const cyberSecurityServices: Service[] = [
       'Proactive ethical hacking and deep security scanning to uncover exploitable weaknesses across your web platforms, APIs, and authentication flows before attackers do.',
     icon: Shield,
     accent: 'brand',
-    image: '/cybersecurity/vapt.jpg',
+    image: '/cybersecurity/vapt.webp',
     overview:
       'Our Vulnerability Assessment & Penetration Testing (VAPT) engagements combine automated reconnaissance with manual ethical hacking simulations to validate real-world exploitability and deliver clear, developer-ready remediation steps.',
     features: [
@@ -34,7 +34,7 @@ export const cyberSecurityServices: Service[] = [
       'End-to-end application security audits covering customer-facing websites, backend APIs, Android and iOS mobile apps, payment gateways, and underlying source code.',
     icon: Lock,
     accent: 'violet',
-    image: '/cybersecurity/web-app-security.jpg',
+    image: '/cybersecurity/web-app-security.webp',
     overview:
       'Modern web and mobile applications expose complex APIs and payment workflows. We test both running applications and source code to eliminate logic flaws, insecure integrations, and data leakage.',
     features: [
@@ -59,7 +59,7 @@ export const cyberSecurityServices: Service[] = [
       'Comprehensive infrastructure hardening for production servers, firewalls, cloud workloads, internal networks, and wireless access points.',
     icon: Server,
     accent: 'jade',
-    image: '/cybersecurity/server-network-cloud.jpg',
+    image: '/cybersecurity/server-network-cloud.webp',
     overview:
       'A single misconfigured port, overly permissive IAM role, or exposed service can compromise an entire environment. We review your servers, firewalls, cloud posture, and wireless networks from edge to core.',
     features: [
@@ -84,7 +84,7 @@ export const cyberSecurityServices: Service[] = [
       'Rapid containment, root-cause cyberattack investigation, malware analysis, email forensics, data recovery, and forensically sound evidence preservation.',
     icon: Search,
     accent: 'brand',
-    image: '/cybersecurity/digital-forensics.jpg',
+    image: '/cybersecurity/digital-forensics.webp',
     overview:
       'When an incident occurs, speed and evidence integrity matter equally. Our incident response and digital forensics team helps contain unauthorized access, trace attack paths, recover critical data, and preserve artifacts.',
     features: [
@@ -109,7 +109,7 @@ export const cyberSecurityServices: Service[] = [
       'Structured IT risk assessments, ISO 27001 ISMS readiness reviews, actionable security policies, and business continuity and disaster recovery evaluations.',
     icon: ClipboardCheck,
     accent: 'violet',
-    image: '/cybersecurity/compliance-risk.jpg',
+    image: '/cybersecurity/compliance-risk.webp',
     overview:
       'Strong security governance turns technical controls into measurable organizational resilience. We assess operational risks, review ISO 27001-aligned management systems, and ensure continuity plans hold up under pressure.',
     features: [

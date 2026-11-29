@@ -20,7 +20,7 @@ export function About() {
       <PageHero
         immersive
         eyebrow="About Devrious · Est. 2024"
-        bannerImage="/banners/about-banner.jpg"
+        bannerImage="/banners/about-banner.webp"
         titleLines={[
           'Technology with',
           'purpose.',

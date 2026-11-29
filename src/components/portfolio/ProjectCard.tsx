@@ -17,27 +17,39 @@ interface ProjectCardProps {
 export function ProjectCard({ project, index, large = false }: ProjectCardProps) {
   const reduce = useReducedMotion();
   const frame = useRef<HTMLDivElement>(null);
+  const rectRef = useRef<DOMRect | null>(null);
   const cx = useSpring(useMotionValue(0), { stiffness: 400, damping: 30 });
   const cy = useSpring(useMotionValue(0), { stiffness: 400, damping: 30 });
   const host = project.url ? formatProjectHost(project.url) : undefined;
   const heading = project.subtitle ?? project.title;
 
+  const onEnter = () => {
+    if (!frame.current) return;
+    rectRef.current = frame.current.getBoundingClientRect();
+  };
+
   const onMove = (e: PointerEvent<HTMLDivElement>) => {
     if (!frame.current) return;
-    const rect = frame.current.getBoundingClientRect();
+    const rect = rectRef.current ?? (rectRef.current = frame.current.getBoundingClientRect());
     cx.set(e.clientX - rect.left);
     cy.set(e.clientY - rect.top);
   };
 
+  const onLeave = () => {
+    rectRef.current = null;
+  };
+
   return (
-    <article className="group">
+    <article className="group min-w-0">
       <Link
         to={`/portfolio/${project.slug}`}
         aria-label={`${heading} — ${project.category}. View project`}
         className="group/frame block rounded-[1.5rem] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-4 sm:rounded-[2rem]">
         <motion.div
           ref={frame}
+          onPointerEnter={onEnter}
           onPointerMove={onMove}
+          onPointerLeave={onLeave}
           initial={reduce ? false : { opacity: 0.01, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 'some' }}
@@ -61,7 +73,7 @@ export function ProjectCard({ project, index, large = false }: ProjectCardProps)
               View project
             </span>
           </motion.span>
-          <span className="glass pointer-events-none absolute left-4 top-4 z-20 rounded-full px-3 py-1 text-[11px] font-bold text-ink sm:left-5 sm:top-5 sm:py-1.5 sm:text-xs">
+          <span className="glass pointer-events-none absolute left-4 top-4 z-20 max-w-[calc(100%-2rem)] truncate rounded-full px-3 py-1 text-[11px] font-bold text-ink sm:left-5 sm:top-5 sm:max-w-[calc(100%-2.5rem)] sm:py-1.5 sm:text-xs">
             {project.category}
           </span>
         </motion.div>

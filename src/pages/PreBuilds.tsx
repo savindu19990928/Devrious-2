@@ -44,7 +44,7 @@ export function PreBuilds() {
       <PageHero
         immersive
         eyebrow={`Pre Builts · ${products.length} ready-to-deploy systems`}
-        bannerImage="/banners/prebuilds-banner.jpg"
+        bannerImage="/banners/prebuilds-banner.webp"
         titleLines={[
           'Powerful business',
           'systems.',

@@ -6,6 +6,7 @@ import { PageHero } from '../components/ui/PageHero';
 import { Reveal } from '../components/ui/Reveal';
 import { ButtonLink } from '../components/ui/ButtonLink';
 import { ProjectDevices } from '../components/portfolio/ProjectDevices';
+import { LazyVideo } from '../components/ui/LazyVideo';
 import { formatProjectHost } from '../utils/url';
 import { CtaBanner } from '../components/sections/CtaBanner';
 import { NotFound } from './NotFound';
@@ -13,6 +14,7 @@ import { projects } from '../data/projects';
 import { testimonials } from '../data/devrious';
 import { easeOut } from '../utils/accent';
 import { usePageMeta } from '../hooks/usePageMeta';
+import { getImageDimensions, webpSrcSet } from '../utils/responsiveImage';
 
 export function ProjectDetail() {
   const { slug } = useParams();
@@ -28,6 +30,8 @@ export function ProjectDetail() {
   if (!project) return <NotFound />;
 
   const next = projects[(index + 1) % projects.length];
+  const nextDims = getImageDimensions(next.desktopImage, { width: 1440, height: 860 });
+  const nextSrcSet = webpSrcSet(next.desktopImage, 720, nextDims.width);
   const matchedQuote = project.clientRep
     ? testimonials.find((t) => t.name === project.clientRep)
     : undefined;
@@ -41,7 +45,7 @@ export function ProjectDetail() {
             ? `Case study · ${project.category} · Confidential — Visual Preview, Not the Actual UI`
             : `Case study · ${project.category}`
         }
-        bannerImage="/banners/portfolio-banner.jpg"
+        bannerImage="/banners/portfolio-banner.webp"
         title={heading}
         description={project.description ?? project.brief}
         orbs={false}>
@@ -193,22 +197,28 @@ export function ProjectDetail() {
           <Link
             to={`/portfolio/${next.slug}`}
             className="group grid items-center gap-5 rounded-[1.5rem] border border-line bg-white p-3.5 shadow-soft transition-shadow duration-200 hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand sm:gap-8 sm:rounded-[2rem] sm:p-4 md:grid-cols-12 md:p-6">
-            <div className="overflow-hidden rounded-2xl bg-wine-deep p-3 sm:p-4 md:col-span-5">
+            <div className="min-w-0 overflow-hidden rounded-2xl bg-wine-deep p-3 sm:p-4 md:col-span-5">
               {next.desktopVideo ? (
-                <video
+                <LazyVideo
                   src={next.desktopVideo}
                   poster={next.desktopImage}
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
+                  width={nextDims.width}
+                  height={nextDims.height}
+                  srcSet={nextSrcSet}
+                  sizes="(max-width: 768px) 90vw, 520px"
+                  ariaLabel={`${next.title} desktop view`}
                   className="block h-auto w-full rounded-xl object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
                 />
               ) : (
                 <img
                   src={next.desktopImage}
+                  srcSet={nextSrcSet}
+                  sizes="(max-width: 768px) 90vw, 520px"
+                  width={nextDims.width}
+                  height={nextDims.height}
                   alt={`${next.title} desktop view`}
                   loading="lazy"
+                  decoding="async"
                   className="block h-auto w-full rounded-xl object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
                 />
               )}

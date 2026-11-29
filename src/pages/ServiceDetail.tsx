@@ -28,7 +28,7 @@ export function ServiceDetail({ catalog = 'services' }: ServiceDetailProps) {
   const catalogSteps = isCyber ? cyberSecurityProcessSteps : processSteps;
   const basePath = isCyber ? '/cyber-security' : '/services';
   const allLabel = isCyber ? 'All Cyber Security Services' : 'All services';
-  const bannerImage = isCyber ? '/banners/cyber-security-banner.jpg' : '/banners/services-banner.jpg';
+  const bannerImage = isCyber ? '/banners/cyber-security-banner.webp' : '/banners/services-banner.webp';
 
   const service = catalogItems.find((s) => s.slug === slug);
   usePageMeta(service?.title ?? 'Service not found', service?.description ?? 'This service could not be found.');

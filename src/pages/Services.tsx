@@ -18,7 +18,7 @@ export function Services() {
       <PageHero
         immersive
         eyebrow="Services · Five disciplines, one team"
-        bannerImage="/banners/services-banner.jpg"
+        bannerImage="/banners/services-banner.webp"
         titleLines={[
           'Engineering the',
           <>

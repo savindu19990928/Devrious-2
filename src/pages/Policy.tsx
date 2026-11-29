@@ -29,7 +29,7 @@ function PolicyView({ slug }: { slug: string }) {
 
   return (
     <PageTransition>
-      <PageHero eyebrow="Legal" bannerImage="/banners/legal-banner.jpg" title={policy.title} description={policy.summary}>
+      <PageHero eyebrow="Legal" bannerImage="/banners/legal-banner.webp" title={policy.title} description={policy.summary}>
         <p className="text-xs text-white/75 sm:text-sm">
           Last updated <time className="font-semibold text-white">{policy.lastUpdated}</time>
         </p>

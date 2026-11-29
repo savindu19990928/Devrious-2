@@ -13,8 +13,8 @@ export const demoBrandSites: DemoSitePreview[] = [
     category: 'Brand Website & Quote System',
     url: 'https://zevoracustom.lk/',
     host: 'zevoracustom.lk',
-    desktopImage: '/projects/zevora-desktop.png',
-    mobileImage: '/projects/zevora-mobile.png'
+    desktopImage: '/projects/zevora-desktop.webp',
+    mobileImage: '/projects/zevora-mobile.webp'
   },
   {
     slug: 'avenor-apparel',
@@ -22,8 +22,8 @@ export const demoBrandSites: DemoSitePreview[] = [
     category: 'Corporate Website',
     url: 'https://avenorapparel.lk/',
     host: 'avenorapparel.lk',
-    desktopImage: '/projects/avenor-desktop.png',
-    mobileImage: '/projects/avenor-mobile.png'
+    desktopImage: '/projects/avenor-desktop.webp',
+    mobileImage: '/projects/avenor-mobile.webp'
   },
   {
     slug: 'thilaka-ayurveda',
@@ -31,8 +31,8 @@ export const demoBrandSites: DemoSitePreview[] = [
     category: 'Heritage Brand Website',
     url: 'https://www.thilakaayurveda.lk/',
     host: 'thilakaayurveda.lk',
-    desktopImage: '/projects/thilaka-ayurveda-desktop.jpg',
-    mobileImage: '/projects/thilaka-ayurveda-mobile.jpg'
+    desktopImage: '/projects/thilaka-ayurveda-desktop.webp',
+    mobileImage: '/projects/thilaka-ayurveda-mobile.webp'
   }
 ];
 
@@ -43,8 +43,8 @@ export const demoStoreSites: DemoSitePreview[] = [
     category: 'E-Commerce & Equipment Rental',
     url: 'https://www.universaltooldepot.lk/',
     host: 'universaltooldepot.lk',
-    desktopImage: '/projects/universal-tool-depot-desktop.png',
-    mobileImage: '/projects/universal-tool-depot-mobile.png'
+    desktopImage: '/projects/universal-tool-depot-desktop.webp',
+    mobileImage: '/projects/universal-tool-depot-mobile.webp'
   },
   {
     slug: 'arrow-ventures',
@@ -52,8 +52,8 @@ export const demoStoreSites: DemoSitePreview[] = [
     category: 'Electric Mobility E-Commerce',
     url: 'https://www.arrowventures.lk/',
     host: 'arrowventures.lk',
-    desktopImage: '/projects/arrow-ventures-desktop.jpg',
-    mobileImage: '/projects/arrow-ventures-mobile.png'
+    desktopImage: '/projects/arrow-ventures-desktop.webp',
+    mobileImage: '/projects/arrow-ventures-mobile.webp'
   }
 ];
 

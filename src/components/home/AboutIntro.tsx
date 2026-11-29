@@ -5,6 +5,7 @@ import { ArrowUpRightIcon } from 'lucide-react';
 import { Reveal } from '../ui/Reveal';
 import { ScrollRevealText } from '../ui/ScrollRevealText';
 import { aboutStatement, homeImages, principles } from '../../data/home';
+import { webpSrcSet } from '../../utils/responsiveImage';
 
 export function AboutIntro() {
   const imageRef = useRef<HTMLDivElement>(null);
@@ -33,7 +34,13 @@ export function AboutIntro() {
           className="relative aspect-[4/3] overflow-hidden rounded-[20px] bg-wine-deep sm:aspect-[16/10] sm:rounded-[22px] lg:col-span-4 lg:col-start-4 lg:aspect-[4/5]">
           <motion.img
             src={homeImages.about}
+            srcSet={webpSrcSet(homeImages.about, 640, 960)}
+            sizes="(max-width: 1024px) 92vw, 440px"
             alt="Two Devrious team members reviewing a website design at a studio desk"
+            width={960}
+            height={1200}
+            loading="lazy"
+            decoding="async"
             style={{ y: reduce ? 0 : y }}
             className="absolute -inset-y-[10%] inset-x-0 h-[120%] w-full object-cover"
           />

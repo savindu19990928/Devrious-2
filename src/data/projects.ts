@@ -1,22 +1,16 @@
 import type { Project } from '../types/content';
+import { featuredProjects } from './featuredProjects';
 
 export const projects: Project[] = [
   {
-    slug: 'arrow-ventures',
-    title: 'Arrow Ventures',
+    ...featuredProjects[0],
     client: 'Arrow Ventures',
     industry: 'Electric Mobility, E-Bikes & Components',
-    category: 'Electric Mobility E-Commerce Platform',
     type: 'E-Commerce platform',
     brief:
       'A modern e-commerce platform specializing in electric bicycles, bicycle components, spare parts and accessories.',
     description:
       'A modern e-commerce platform specializing in electric bicycles, bicycle components, spare parts, and accessories. Designed to provide customers with a seamless online shopping experience, the platform features product discovery, detailed product information, and an organized catalog tailored to the electric mobility market.',
-    url: 'https://www.arrowventures.lk/',
-    image: '/projects/arrow-ventures-desktop.jpg',
-    desktopImage: '/projects/arrow-ventures-desktop.jpg',
-    desktopVideo: '/projects/arrow-ventures-desktop.mp4',
-    mobileImage: '/projects/arrow-ventures-mobile.png',
     tags: ['E-Commerce', 'Electric Mobility', 'Product Discovery', 'Catalog'],
     challenge:
       'Electric bicycle buyers compare range, motor specifications, compatible spare parts and accessories carefully before purchasing — requiring a storefront that feels both editorial and technically clear.',
@@ -30,20 +24,14 @@ export const projects: Project[] = [
     ]
   },
   {
-    slug: 'universal-tool-depot',
-    title: 'Universal Tool Depot',
+    ...featuredProjects[1],
     client: 'Universal Tool Depot',
     industry: 'Construction Tools, Industrial Machinery & DIY Equipment',
-    category: 'E-Commerce & Equipment Rental Platform',
     type: 'E-Commerce & equipment rental platform',
     brief:
       'A comprehensive e-commerce and equipment rental platform for professional construction tools, industrial machinery and DIY equipment.',
     description:
       'A comprehensive e-commerce and equipment rental platform specializing in professional construction tools, industrial machinery, and DIY equipment. The platform allows customers to browse and purchase equipment or rent machinery through an integrated rental management system with availability calendars, transparent pricing, refundable security deposits, and islandwide delivery support.',
-    url: 'https://www.universaltooldepot.lk/',
-    image: '/projects/universal-tool-depot-desktop.png',
-    desktopImage: '/projects/universal-tool-depot-desktop.png',
-    mobileImage: '/projects/universal-tool-depot-mobile.png',
     tags: ['E-Commerce', 'Equipment Rental', 'Availability Calendar', 'Islandwide Delivery'],
     challenge:
       'Contractors and DIY customers needed a single platform where they could either buy professional construction tools outright or book heavy machinery rentals with clear availability and deposit terms.',
@@ -58,21 +46,15 @@ export const projects: Project[] = [
     ]
   },
   {
-    slug: 'thilaka-ayurveda',
-    title: 'Thilaka Ayurveda',
+    ...featuredProjects[2],
     client: 'Thilaka Ayurveda',
     clientRep: 'Mr. Tharindu Jayathilaka',
     industry: 'Traditional Ayurvedic Medicine & Herbal Products',
-    category: 'Heritage Brand Website & Digital Catalogue',
     type: 'Brand website & product catalogue',
     brief:
       'Traditional Ayurvedic care rooted in heritage — a digital product catalogue and heritage brand website for Ruwanwella’s Est. 1982 Ayurvedic shop.',
     description:
       'A heritage-led website and digital product catalogue developed for Thilaka Ayurveda (Est. 1982) in Ruwanwella, Sri Lanka. Designed to present traditional herbal preparations, Ayurvedic products, quality FAQs, and clear catalogue-only store guidance with direct call and shop visit actions.',
-    url: 'https://www.thilakaayurveda.lk/',
-    image: '/projects/thilaka-ayurveda-desktop.jpg',
-    desktopImage: '/projects/thilaka-ayurveda-desktop.jpg',
-    mobileImage: '/projects/thilaka-ayurveda-mobile.jpg',
     tags: ['Brand Website', 'Digital Catalogue', 'Heritage Design', 'Mobile-First'],
     challenge:
       'Established in 1982 in Ruwanwella, Thilaka Ayurveda needed an online presence that honoured decades of traditional Ayurvedic heritage while letting customers browse herbal products clearly before visiting the physical shop.',
@@ -87,20 +69,14 @@ export const projects: Project[] = [
     ]
   },
   {
-    slug: 'avenor-apparel',
-    title: 'Avenor Apparel',
+    ...featuredProjects[3],
     client: 'Avenor Apparel',
     clientRep: 'Mr. Hirun Mansara',
     industry: 'Apparel & Clothing Manufacturing',
-    category: 'Corporate Website',
     type: 'Corporate website',
     brief: 'Corporate and trustworthy — built to reassure B2B buyers and export partners.',
     description:
       'A corporate B2B website engineered for Avenor Apparel (Pvt) Ltd to present its manufacturing capabilities, brand portfolio and quality standards to international export partners and corporate buyers.',
-    url: 'https://avenorapparel.lk/',
-    image: '/projects/avenor-desktop.png',
-    desktopImage: '/projects/avenor-desktop.png',
-    mobileImage: '/projects/avenor-mobile.png',
     tags: ['Corporate site', 'CMS', 'SEO'],
     challenge:
       'Avenor Apparel sells to B2B buyers and export partners. The website had to feel corporate and trustworthy from the very first screen — without sacrificing speed.',
@@ -120,9 +96,9 @@ export const projects: Project[] = [
     description:
       'An expressive brand website and custom quote request platform for Zevora Custom, guiding businesses, event organisers and teams from catalog browsing to complete custom apparel orders.',
     url: 'https://zevoracustom.lk/',
-    image: '/projects/zevora-desktop.png',
-    desktopImage: '/projects/zevora-desktop.png',
-    mobileImage: '/projects/zevora-mobile.png',
+    image: '/projects/zevora-desktop.webp',
+    desktopImage: '/projects/zevora-desktop.webp',
+    mobileImage: '/projects/zevora-mobile.webp',
     tags: ['Brand site', 'Quote system', 'Motion'],
     challenge:
       'Same client, opposite brief. Zevora Custom needed movement and personality — and a way to turn people browsing the brand into real orders.',
@@ -144,8 +120,8 @@ export const projects: Project[] = [
       'A centralized Accommodation Management System developed for Rising Sun Residences to streamline the management of long-term room and apartment rentals.',
     description:
       'A centralized Accommodation Management System developed for Rising Sun Residences to streamline the management of long-term room and apartment rentals. The system is designed to simplify accommodation operations by providing a structured way to manage properties, rooms, tenants, rental agreements, payments, and occupancy information. It helps reduce manual administrative work while improving rental tracking, operational efficiency, and overall property management.',
-    image: '/projects/sunrise-ams-desktop.jpg',
-    desktopImage: '/projects/sunrise-ams-desktop.jpg',
+    image: '/projects/sunrise-ams-desktop.webp',
+    desktopImage: '/projects/sunrise-ams-desktop.webp',
     tags: ['Property Management', 'Tenancy Tracking', 'Payment Ledger', 'Occupancy Monitoring'],
     challenge:
       'Managing long-term room and apartment rentals across multiple units meant tracking leases, tenant records, monthly rent collections and occupancy status across disconnected spreadsheets.',
@@ -174,8 +150,8 @@ export const projects: Project[] = [
       'A centralized REST API-based management platform developed for Smart Metro Tech to support the deployment and management of bus ticketing machines.',
     description:
       'A centralized REST API-based management platform developed for Smart Metro Tech to support the deployment and management of bus ticketing machines. The system allows customers who purchase ticketing machines to log in to their respective devices and automatically receive updated bus route information from the central platform. It is designed to simplify device configuration, route data distribution, and centralized management across multiple ticketing machines, with support for future card payment integration.',
-    image: '/projects/smart-metro-tech-desktop.jpg',
-    desktopImage: '/projects/smart-metro-tech-desktop.jpg',
+    image: '/projects/smart-metro-tech-desktop.webp',
+    desktopImage: '/projects/smart-metro-tech-desktop.webp',
     tags: ['RESTful API', 'IoT Device Auth', 'Route Synchronization', 'Card Payment Ready'],
     challenge:
       'Bus operators deploying field ticketing machines needed a reliable way for each device to authenticate on login and automatically pull updated bus route tables and configuration data without manual cable updates.',
@@ -204,8 +180,8 @@ export const projects: Project[] = [
       'A dedicated Clothing Production Management System developed for Avenor Apparel to streamline and coordinate clothing manufacturing operations from raw material to delivery.',
     description:
       'A dedicated Clothing Production Management System developed for Avenor Apparel to streamline and coordinate clothing manufacturing operations, from raw material management to finished product delivery. The system is designed to provide better visibility into production workflows, material consumption, manufacturing costs, production progress, and order fulfillment. It helps organize production activities, improve resource management, and maintain accurate records throughout the clothing production and delivery process.',
-    image: '/projects/avenor-production-desktop.jpg',
-    desktopImage: '/projects/avenor-production-desktop.jpg',
+    image: '/projects/avenor-production-desktop.webp',
+    desktopImage: '/projects/avenor-production-desktop.webp',
     tags: ['Apparel Production', 'Raw Material Inventory', 'Cost Calculation', 'Order Fulfillment'],
     challenge:
       'Coordinating garment manufacturing from yarn and fabric intake through cutting, sewing, costing and final dispatch required real-time floor visibility and accurate material consumption records.',
@@ -236,8 +212,8 @@ export const projects: Project[] = [
     description:
       'A backend REST API development project for an airport car parking reservation platform designed to simplify the process of finding and booking parking spaces at airport facilities. The system was developed to support parking slot availability management, reservation processing, and communication between the frontend application and backend services. The frontend design and UI were supplied by the client, while the development scope focused on backend API functionality and system integration.',
     statusNote: "The website was subsequently discontinued at the client's request.",
-    image: '/projects/smart-part-and-fly-desktop.jpg',
-    desktopImage: '/projects/smart-part-and-fly-desktop.jpg',
+    image: '/projects/smart-part-and-fly-desktop.webp',
+    desktopImage: '/projects/smart-part-and-fly-desktop.webp',
     tags: ['RESTful API', 'Parking Slot Management', 'Reservation Processing', 'Backend Integration'],
     challenge:
       'Travellers booking airport parking online needed accurate real-time slot availability and instant reservation locking between the client-supplied frontend UI and the backend booking engine.',

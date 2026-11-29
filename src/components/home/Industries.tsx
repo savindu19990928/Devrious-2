@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { SectionHeading } from '../ui/SectionHeading';
 import { Reveal } from '../ui/Reveal';
 import { industries } from '../../data/home';
+import { getImageDimensions, webpSrcSet } from '../../utils/responsiveImage';
 
 export function Industries() {
   const [active, setActive] = useState(0);
@@ -20,6 +21,7 @@ export function Industries() {
           <div className="hidden h-[560px] gap-3 lg:flex">
             {industries.map((industry, i) => {
               const isActive = i === active;
+              const dims = getImageDimensions(industry.image, { width: 960, height: 1200 });
               return (
                 <button
                   key={industry.name}
@@ -32,7 +34,13 @@ export function Industries() {
                   className="group relative basis-0 overflow-hidden rounded-[22px] bg-wine-deep text-left transition-[flex-grow] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2">
                   <img
                     src={industry.image}
+                    srcSet={webpSrcSet(industry.image, 640, dims.width)}
+                    sizes="(max-width: 640px) 92vw, (max-width: 1024px) 48vw, 520px"
                     alt=""
+                    width={dims.width}
+                    height={dims.height}
+                    loading="lazy"
+                    decoding="async"
                     className={`absolute inset-0 h-full w-full object-cover transition-transform duration-300 ease-out ${
                       isActive ? 'scale-100' : 'scale-110'
                     }`}
@@ -69,20 +77,33 @@ export function Industries() {
           </div>
 
           <ul className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-4 lg:hidden">
-            {industries.map((industry, i) => (
-              <li
-                key={industry.name}
-                className="relative aspect-[4/3] overflow-hidden rounded-[20px] bg-wine-deep sm:aspect-[5/4] sm:rounded-[22px]">
-                <img src={industry.image} alt="" className="absolute inset-0 h-full w-full object-cover" />
-                <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-black/15" />
-                <span className="absolute left-5 top-4 text-xs font-semibold tabular-nums text-white/75">0{i + 1}</span>
-                <div className="absolute inset-x-5 bottom-5">
-                  <h3 className="font-display text-xl font-bold text-white sm:text-2xl">{industry.name}</h3>
-                  <p className="mt-1.5 text-xs font-semibold text-jade-light sm:text-sm">{industry.clients}</p>
-                  <p className="mt-1 text-xs leading-relaxed text-white/85 sm:text-sm">{industry.description}</p>
-                </div>
-              </li>
-            ))}
+            {industries.map((industry, i) => {
+              const dims = getImageDimensions(industry.image, { width: 960, height: 1200 });
+              return (
+                <li
+                  key={industry.name}
+                  className="relative aspect-[4/3] overflow-hidden rounded-[20px] bg-wine-deep sm:aspect-[5/4] sm:rounded-[22px]">
+                  <img
+                    src={industry.image}
+                    srcSet={webpSrcSet(industry.image, 640, dims.width)}
+                    sizes="(max-width: 640px) 92vw, (max-width: 1024px) 48vw, 520px"
+                    alt=""
+                    width={dims.width}
+                    height={dims.height}
+                    loading="lazy"
+                    decoding="async"
+                    className="absolute inset-0 h-full w-full object-cover"
+                  />
+                  <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-black/15" />
+                  <span className="absolute left-5 top-4 text-xs font-semibold tabular-nums text-white/75">0{i + 1}</span>
+                  <div className="absolute inset-x-5 bottom-5">
+                    <h3 className="font-display text-xl font-bold text-white sm:text-2xl">{industry.name}</h3>
+                    <p className="mt-1.5 text-xs font-semibold text-jade-light sm:text-sm">{industry.clients}</p>
+                    <p className="mt-1 text-xs leading-relaxed text-white/85 sm:text-sm">{industry.description}</p>
+                  </div>
+                </li>
+              );
+            })}
           </ul>
         </Reveal>
       </div>

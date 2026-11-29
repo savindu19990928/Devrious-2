@@ -4,6 +4,7 @@ import { ArrowUpRightIcon } from 'lucide-react';
 import { contact, navLinks } from '../../data/devrious';
 import { showcaseServices } from '../../data/home';
 import { easeOut } from '../../utils/accent';
+import { prefetchRoute } from '../../utils/routePrefetch';
 
 interface MenuOverlayProps {
   isActive: (to: string) => boolean;
@@ -37,6 +38,9 @@ export function MenuOverlay({ isActive }: MenuOverlayProps) {
                 <Link
                   to={link.to}
                   aria-current={active ? 'page' : undefined}
+                  onMouseEnter={() => prefetchRoute(link.to)}
+                  onFocus={() => prefetchRoute(link.to)}
+                  onTouchStart={() => prefetchRoute(link.to)}
                   className="group flex items-center justify-between border-b border-white/10 py-3 font-display text-2xl font-bold tracking-tight transition-colors duration-150 hover:text-jade xs:text-3xl sm:py-4 sm:text-4xl md:text-5xl lg:text-6xl">
                   <span className={active ? 'text-jade' : ''}>{link.label}</span>
                   <ArrowUpRightIcon
@@ -62,7 +66,12 @@ export function MenuOverlay({ isActive }: MenuOverlayProps) {
               <ul className="mt-3 flex flex-col gap-2 sm:mt-4 sm:gap-2.5">
                 {showcaseServices.map((s) => (
                   <li key={s.number}>
-                    <Link to={s.to} className="text-base text-white/80 transition-colors duration-150 hover:text-white sm:text-lg">
+                    <Link
+                      to={s.to}
+                      onMouseEnter={() => prefetchRoute(s.to)}
+                      onFocus={() => prefetchRoute(s.to)}
+                      onTouchStart={() => prefetchRoute(s.to)}
+                      className="text-base text-white/80 transition-colors duration-150 hover:text-white sm:text-lg">
                       {s.title}
                     </Link>
                   </li>
@@ -86,6 +95,9 @@ export function MenuOverlay({ isActive }: MenuOverlayProps) {
           </div>
           <Link
             to="/contact"
+            onMouseEnter={() => prefetchRoute('/contact')}
+            onFocus={() => prefetchRoute('/contact')}
+            onTouchStart={() => prefetchRoute('/contact')}
             className="mt-auto inline-flex w-full items-center justify-center gap-2 rounded-full bg-white px-5 py-3.5 text-center text-sm font-semibold text-ink transition-colors duration-150 hover:bg-jade-light sm:w-auto sm:px-7 sm:py-4 sm:text-[15px]">
             Arrange a private consultation
           </Link>

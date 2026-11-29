@@ -8,7 +8,7 @@ export const services: Service[] = [
     description: 'Fast, search-ready websites and web apps designed around how your customers actually buy.',
     icon: Code2Icon,
     accent: 'brand',
-    image: '/services/custom-web-development.jpg',
+    image: '/services/custom-web-development.webp',
     overview:
       'Corporate websites, brand sites and web applications engineered for speed, search visibility and conversion. We map how your customers actually buy, design around that journey, and build it to load fast on any phone.',
     features: [
@@ -31,7 +31,7 @@ export const services: Service[] = [
     description: 'Business software built for your workflow — from the factory floor to the front desk.',
     icon: BlocksIcon,
     accent: 'violet',
-    image: '/services/custom-software-development.jpg',
+    image: '/services/custom-software-development.webp',
     overview:
       'Software shaped around the way your business already works. We sit with your team, map the workflow end to end, and build systems that give everyone clear visibility — like the production management system an apparel factory floor now runs on.',
     features: [
@@ -54,7 +54,7 @@ export const services: Service[] = [
     description: 'Secure, documented APIs that connect your systems, payment providers and partners.',
     icon: NetworkIcon,
     accent: 'jade',
-    image: '/services/api-development.jpg',
+    image: '/services/api-development.webp',
     overview:
       'The connective tissue between your systems. We design and document APIs that let your software, payment providers and partners exchange data securely and reliably — and test them so they stay that way.',
     features: [
@@ -77,7 +77,7 @@ export const services: Service[] = [
     description: 'Assistants and internal tools that answer customers and take repetitive work off your team.',
     icon: BotIcon,
     accent: 'brand',
-    image: '/services/ai-assistants-and-tools.jpg',
+    image: '/services/ai-assistants-and-tools.webp',
     overview:
       'Practical AI that does real work. Customer-facing assistants that answer questions on your website, and internal tools that take repetitive tasks off your team — grounded in your own information and handing over to a person when it matters.',
     features: [
@@ -100,7 +100,7 @@ export const services: Service[] = [
     description: 'Custom AI pipelines that turn your own data into forecasts, automation and decisions.',
     icon: BrainCircuitIcon,
     accent: 'violet',
-    image: '/services/ai-systems-and-ai-development.jpg',
+    image: '/services/ai-systems-and-ai-development.webp',
     overview:
       'Custom AI built on the data your business already produces. We design pipelines that clean and connect that data, then turn it into forecasts, automated decisions and insight your team can act on.',
     features: [

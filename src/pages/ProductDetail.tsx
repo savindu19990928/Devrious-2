@@ -35,7 +35,18 @@ export function ProductDetail() {
       <section className="bg-canvas p-2 sm:p-3 md:p-4">
         <div className="relative isolate overflow-hidden rounded-[20px] bg-wine-deep pb-12 pt-24 text-white sm:rounded-[22px] sm:pb-16 sm:pt-28 md:rounded-frame md:pb-20 md:pt-36">
           <div aria-hidden="true" className="absolute inset-0 -z-20">
-            <img src="/banners/prebuilds-banner.jpg" alt="" className="h-full w-full object-cover object-center" />
+            <img
+              src="/banners/prebuilds-banner.webp"
+              srcSet="/banners/prebuilds-banner-sm.webp 860w, /banners/prebuilds-banner.webp 1600w"
+              sizes="100vw"
+              alt=""
+              width={1600}
+              height={900}
+              loading="eager"
+              decoding="async"
+              {...({ fetchpriority: 'high' } as object)}
+              className="h-full w-full object-cover object-center"
+            />
           </div>
           <div
             aria-hidden="true"

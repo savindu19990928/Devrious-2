@@ -35,11 +35,12 @@ export function PageHero({
   description,
   children,
   aside,
-  bannerImage = '/banners/services-banner.jpg',
+  bannerImage = '/banners/services-banner.webp',
   imagePosition = 'object-[72%_center]',
   immersive = false
 }: PageHeroProps) {
   const ref = useRef<HTMLElement>(null);
+  const rectRef = useRef<DOMRect | null>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
   const imageY = useTransform(scrollYProgress, [0, 1], ['0%', '14%']);
@@ -48,11 +49,24 @@ export function PageHero({
   const px = useSpring(useMotionValue(0), { stiffness: 70, damping: 20 });
   const py = useSpring(useMotionValue(0), { stiffness: 70, damping: 20 });
 
+  const bannerSrcSet = bannerImage.endsWith('.webp')
+    ? `${bannerImage.replace(/\.webp$/, '-sm.webp')} 860w, ${bannerImage} 1600w`
+    : undefined;
+
+  const onEnter = (e: PointerEvent<HTMLDivElement>) => {
+    if (reduce || e.pointerType !== 'mouse') return;
+    rectRef.current = e.currentTarget.getBoundingClientRect();
+  };
+
   const onMove = (e: PointerEvent<HTMLDivElement>) => {
     if (reduce || e.pointerType !== 'mouse') return;
-    const rect = e.currentTarget.getBoundingClientRect();
+    const rect = rectRef.current ?? (rectRef.current = e.currentTarget.getBoundingClientRect());
     px.set(((e.clientX - rect.left) / rect.width - 0.5) * -18);
     py.set(((e.clientY - rect.top) / rect.height - 0.5) * -12);
+  };
+
+  const onLeave = () => {
+    rectRef.current = null;
   };
 
   const frameClass = immersive
@@ -61,13 +75,12 @@ export function PageHero({
 
   const contentInner = (
     <div
-      className={`relative mx-auto w-full ${immersive && !aside ? 'max-w-[1400px] px-5 pt-4 sm:px-10 md:px-16 md:pt-16' : 'max-w-[1320px] px-4 sm:px-6 md:px-10'} grid gap-8 sm:gap-12 ${
-        aside ? 'items-center lg:grid-cols-12' : ''
-      }`}>
+      className={`relative mx-auto w-full ${immersive && !aside ? 'max-w-[1400px] px-5 pt-4 sm:px-10 md:px-16 md:pt-16' : 'max-w-[1320px] px-4 sm:px-6 md:px-10'} grid gap-8 sm:gap-12 ${aside ? 'items-center lg:grid-cols-12' : ''
+        }`}>
       <motion.div
         className={aside ? 'lg:col-span-7' : immersive ? 'max-w-[650px]' : 'max-w-3xl'}
         variants={container}
-        initial={reduce ? false : 'hidden'}
+        initial={false}
         animate="show">
         <motion.p variants={item} className="flex items-center gap-2 text-xs font-semibold text-white/80 sm:gap-2.5 sm:text-sm">
           <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-[#ff4d6d] shadow-[0_0_12px_#ff4d6d]" />
@@ -77,12 +90,12 @@ export function PageHero({
         <h1 className="mt-4 font-display text-[1.9rem] font-medium leading-[1.06] tracking-[-0.02em] text-white xs:text-[2.25rem] sm:mt-5 sm:text-5xl md:text-6xl lg:text-[4.25rem]">
           {titleLines
             ? titleLines.map((l, i) => (
-                <span key={i} className="block overflow-hidden pb-[0.1em]">
-                  <motion.span variants={line} className="block">
-                    {l}
-                  </motion.span>
-                </span>
-              ))
+              <span key={i} className="block overflow-hidden pb-[0.1em]">
+                <motion.span variants={line} className="block">
+                  {l}
+                </motion.span>
+              </span>
+            ))
             : title}
         </h1>
 
@@ -110,7 +123,7 @@ export function PageHero({
       {aside && (
         <motion.div
           className="relative lg:col-span-5"
-          initial={reduce ? false : { opacity: 0, scale: 0.96 }}
+          initial={false}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.3, delay: 0.16, ease: easeOut }}>
           {aside}
@@ -121,15 +134,20 @@ export function PageHero({
 
   return (
     <section ref={ref} className="bg-canvas p-2 sm:p-3 md:p-4">
-      <div onPointerMove={onMove} className={frameClass}>
+      <div onPointerEnter={onEnter} onPointerMove={onMove} onPointerLeave={onLeave} className={frameClass}>
         <motion.div style={{ y: reduce ? 0 : imageY }} className="absolute -inset-y-10 inset-x-0 -z-20">
           <motion.img
             src={bannerImage}
+            srcSet={bannerSrcSet}
+            sizes="100vw"
+            width={1600}
+            height={900}
             alt=""
             loading="eager"
             decoding="async"
+            {...({ fetchpriority: 'high' } as object)}
             style={{ x: px, y: py }}
-            initial={reduce ? false : { opacity: 0, scale: 1.07 }}
+            initial={false}
             animate={{ opacity: 1, scale: 1.04 }}
             transition={{ duration: 0.45, ease: easeOut }}
             className={`h-full w-full object-cover ${imagePosition}`}

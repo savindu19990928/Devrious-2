@@ -19,7 +19,11 @@ export function ServiceIllustration({ service, size = 'md' }: ServiceIllustratio
       <img
         src={service.image}
         alt={`${service.title} visual`}
+        width={960}
+        height={768}
         loading={lg ? 'eager' : 'lazy'}
+        decoding="async"
+        {...(lg ? ({ fetchpriority: 'high' } as object) : {})}
         className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.04]"
       />
       <div

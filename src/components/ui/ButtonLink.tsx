@@ -39,16 +39,23 @@ export function ButtonLink({
 }: ButtonLinkProps) {
   const reduce = useReducedMotion();
   const ref = useRef<HTMLSpanElement>(null);
+  const rectRef = useRef<DOMRect | null>(null);
   const x = useSpring(useMotionValue(0), { stiffness: 300, damping: 20, mass: 0.5 });
   const y = useSpring(useMotionValue(0), { stiffness: 300, damping: 20, mass: 0.5 });
 
+  const onEnter = (e: PointerEvent<HTMLSpanElement>) => {
+    if (reduce || e.pointerType !== 'mouse' || !ref.current) return;
+    rectRef.current = ref.current.getBoundingClientRect();
+  };
+
   const onMove = (e: PointerEvent<HTMLSpanElement>) => {
     if (reduce || e.pointerType !== 'mouse' || !ref.current) return;
-    const rect = ref.current.getBoundingClientRect();
+    const rect = rectRef.current ?? (rectRef.current = ref.current.getBoundingClientRect());
     x.set((e.clientX - rect.left - rect.width / 2) * 0.15);
     y.set((e.clientY - rect.top - rect.height / 2) * 0.25);
   };
   const onLeave = () => {
+    rectRef.current = null;
     x.set(0);
     y.set(0);
   };
@@ -73,6 +80,7 @@ export function ButtonLink({
   return (
     <motion.span
       ref={ref}
+      onPointerEnter={onEnter}
       onPointerMove={onMove}
       onPointerLeave={onLeave}
       whileTap={reduce ? undefined : { scale: 0.97 }}

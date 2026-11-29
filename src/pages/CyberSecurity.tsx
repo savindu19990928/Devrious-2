@@ -18,7 +18,7 @@ export function CyberSecurity() {
       <PageHero
         immersive
         eyebrow="Cyber Security Services · Offensive Testing & Defense"
-        bannerImage="/banners/cyber-security-banner.jpg"
+        bannerImage="/banners/cyber-security-banner.webp"
         titleLines={[
           'Securing your',
           <>

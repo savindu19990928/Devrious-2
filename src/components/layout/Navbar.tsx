@@ -6,6 +6,7 @@ import { Logo } from './Logo';
 import { MenuOverlay } from './MenuOverlay';
 import { contact, navLinks } from '../../data/devrious';
 import { easeOut } from '../../utils/accent';
+import { prefetchRoute } from '../../utils/routePrefetch';
 
 const circleClass =
   'flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-full bg-ink text-white transition-[background-color,transform] duration-150 ease-out hover:bg-brand active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2';
@@ -18,9 +19,12 @@ export function Navbar() {
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
+    const rafId = requestAnimationFrame(onScroll);
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', onScroll);
+    };
   }, []);
 
   useEffect(() => {
@@ -32,7 +36,6 @@ export function Navbar() {
     const onChange = (e: MediaQueryListEvent) => {
       if (e.matches) setOpen(false);
     };
-    if (mq.matches) setOpen(false);
     mq.addEventListener('change', onChange);
     return () => mq.removeEventListener('change', onChange);
   }, []);
@@ -55,7 +58,7 @@ export function Navbar() {
       </a>
       <motion.nav
         aria-label="Main"
-        initial={reduce ? false : { opacity: 0, y: -12 }}
+        initial={false}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.3, ease: easeOut, delay: 0.1 }}
         className={`relative z-50 mx-auto flex h-[52px] max-w-[1220px] items-center justify-between gap-2 rounded-full border px-2 backdrop-blur-xl transition-[background-color,border-color,box-shadow] duration-200 sm:h-[56px] sm:gap-3 sm:px-2.5 md:h-[60px] lg:px-3 ${
@@ -76,6 +79,9 @@ export function Navbar() {
                 <Link
                   to={link.to}
                   aria-current={active ? 'page' : undefined}
+                  onMouseEnter={() => prefetchRoute(link.to)}
+                  onFocus={() => prefetchRoute(link.to)}
+                  onTouchStart={() => prefetchRoute(link.to)}
                   className={`relative block whitespace-nowrap rounded-full px-2.5 py-2 text-[13.5px] font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand xl:px-3.5 xl:text-[15px] ${
                     active ? 'text-brand font-semibold' : 'text-ink/75 hover:text-ink'
                   }`}>
@@ -97,11 +103,17 @@ export function Navbar() {
           <Link
             to="/contact"
             aria-label="Start a project"
+            onMouseEnter={() => prefetchRoute('/contact')}
+            onFocus={() => prefetchRoute('/contact')}
+            onTouchStart={() => prefetchRoute('/contact')}
             className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ink text-white transition-[background-color,transform] duration-150 ease-out hover:bg-brand active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 sm:h-10 sm:w-10 lg:flex xl:hidden">
             <ArrowUpRightIcon className="h-4 w-4" aria-hidden="true" />
           </Link>
           <Link
             to="/contact"
+            onMouseEnter={() => prefetchRoute('/contact')}
+            onFocus={() => prefetchRoute('/contact')}
+            onTouchStart={() => prefetchRoute('/contact')}
             className="hidden items-center gap-1.5 whitespace-nowrap rounded-full bg-ink px-4 py-2 text-sm font-semibold text-white transition-[background-color,transform] duration-150 ease-out hover:bg-brand active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 xl:inline-flex">
             <span>Start a project</span>
             <ArrowUpRightIcon className="h-4 w-4" aria-hidden="true" />

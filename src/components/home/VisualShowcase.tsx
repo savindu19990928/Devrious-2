@@ -1,10 +1,10 @@
 import { SectionHeading } from '../ui/SectionHeading';
 import { Reveal } from '../ui/Reveal';
 import { ShowcaseTile } from './ShowcaseTile';
-import { projects } from '../../data/projects';
+import { featuredProjects } from '../../data/featuredProjects';
 
 export function VisualShowcase() {
-  const [first, second, third, fourth] = projects;
+  const [first, second, third, fourth] = featuredProjects;
 
   return (
     <section aria-labelledby="work-title" className="bg-canvas pb-16 sm:pb-24 md:pb-36">
@@ -18,7 +18,7 @@ export function VisualShowcase() {
 
         <div className="mt-10 grid gap-3 sm:mt-14 md:grid-cols-2 md:gap-4 lg:grid-cols-12">
           {first && (
-            <Reveal className="h-full lg:col-span-7">
+            <Reveal className="h-full min-w-0 lg:col-span-7">
               <ShowcaseTile
                 to={`/portfolio/${first.slug}`}
                 image={first.image}
@@ -34,7 +34,7 @@ export function VisualShowcase() {
             </Reveal>
           )}
           {second && (
-            <Reveal delay={0.05} className="h-full lg:col-span-5">
+            <Reveal delay={0.05} className="h-full min-w-0 lg:col-span-5">
               <ShowcaseTile
                 to={`/portfolio/${second.slug}`}
                 image={second.image}
@@ -50,7 +50,7 @@ export function VisualShowcase() {
             </Reveal>
           )}
           {third && (
-            <Reveal delay={0.08} className="h-full lg:col-span-5">
+            <Reveal delay={0.08} className="h-full min-w-0 lg:col-span-5">
               <ShowcaseTile
                 to={`/portfolio/${third.slug}`}
                 image={third.image}
@@ -66,7 +66,7 @@ export function VisualShowcase() {
             </Reveal>
           )}
           {fourth && (
-            <Reveal delay={0.12} className="h-full lg:col-span-7">
+            <Reveal delay={0.12} className="h-full min-w-0 lg:col-span-7">
               <ShowcaseTile
                 to={`/portfolio/${fourth.slug}`}
                 image={fourth.image}

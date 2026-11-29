@@ -2,6 +2,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowUpRightIcon } from 'lucide-react';
 import type { DemoDeviceMode, DemoSitePreview } from '../../../types/content';
 import { easeOut } from '../../../utils/accent';
+import { getImageDimensions, webpSrcSet } from '../../../utils/responsiveImage';
 
 interface DemoSiteFrameProps {
   sites: DemoSitePreview[];
@@ -13,6 +14,9 @@ interface DemoSiteFrameProps {
 export function DemoSiteFrame({ sites, activeSlug, onSelectSlug, device }: DemoSiteFrameProps) {
   const reduce = useReducedMotion();
   const site = sites.find((s) => s.slug === activeSlug) ?? sites[0];
+  const desktopDims = getImageDimensions(site.desktopImage, { width: 1440, height: 656 });
+  const mobileDims = getImageDimensions(site.mobileImage, { width: 425, height: 758 });
+  const desktopSrcSet = webpSrcSet(site.desktopImage, 720, desktopDims.width);
 
   return (
     <div className="flex h-full min-w-0 flex-col bg-[#140a0c] text-white">
@@ -33,7 +37,12 @@ export function DemoSiteFrame({ sites, activeSlug, onSelectSlug, device }: DemoS
               <div className="relative w-full overflow-hidden rounded-xl border border-white/15 bg-ink shadow-[0_24px_50px_-14px_rgba(0,0,0,0.65)]">
                 <img
                   src={site.desktopImage}
+                  srcSet={desktopSrcSet}
+                  sizes="(max-width: 768px) 88vw, 760px"
+                  width={desktopDims.width}
+                  height={desktopDims.height}
                   alt={`${site.name} desktop website`}
+                  loading="lazy"
                   decoding="async"
                   className="block h-auto w-full object-cover object-top"
                 />
@@ -43,7 +52,12 @@ export function DemoSiteFrame({ sites, activeSlug, onSelectSlug, device }: DemoS
               <div className="relative mx-auto w-[80%] max-w-[460px] overflow-hidden rounded-2xl border-[4px] border-ink bg-ink shadow-[0_24px_50px_-14px_rgba(0,0,0,0.7)] ring-1 ring-white/20">
                 <img
                   src={site.desktopImage}
+                  srcSet={desktopSrcSet}
+                  sizes="(max-width: 768px) 80vw, 460px"
+                  width={desktopDims.width}
+                  height={desktopDims.height}
                   alt={`${site.name} tablet website preview`}
+                  loading="lazy"
                   decoding="async"
                   className="block h-auto w-full object-cover object-top"
                 />
@@ -56,7 +70,10 @@ export function DemoSiteFrame({ sites, activeSlug, onSelectSlug, device }: DemoS
                 </div>
                 <img
                   src={site.mobileImage}
+                  width={mobileDims.width}
+                  height={mobileDims.height}
                   alt={`${site.name} mobile website`}
+                  loading="lazy"
                   decoding="async"
                   className="block h-auto w-full object-cover object-top"
                 />

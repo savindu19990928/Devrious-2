@@ -43,7 +43,7 @@ export function Portfolio() {
       <PageHero
         immersive
         eyebrow={`Portfolio · ${projects.length} delivered systems & platforms`}
-        bannerImage="/banners/portfolio-banner.jpg"
+        bannerImage="/banners/portfolio-banner.webp"
         titleLines={[
           'Digital craft &',
           'systems built to',
@@ -66,11 +66,10 @@ export function Portfolio() {
                     role="tab"
                     aria-selected={active}
                     onClick={() => setActiveGroup(group)}
-                    className={`rounded-full px-4 py-2 text-xs font-bold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand sm:text-sm ${
-                      active
-                        ? 'bg-ink text-white shadow-soft'
-                        : 'border border-line bg-white text-ink/75 hover:border-ink/30 hover:text-ink'
-                    }`}>
+                    className={`rounded-full px-4 py-2 text-xs font-bold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand sm:text-sm ${active
+                      ? 'bg-ink text-white shadow-soft'
+                      : 'border border-line bg-white text-ink/75 hover:border-ink/30 hover:text-ink'
+                      }`}>
                     {group}
                   </button>
                 );
@@ -86,7 +85,7 @@ export function Portfolio() {
               <div
                 key={project.slug}
                 className={`grid gap-10 lg:grid-cols-12 ${i % 2 === 1 ? 'lg:[&>*:first-child]:col-start-4' : ''}`}>
-                <div className="lg:col-span-9">
+                <div className="min-w-0 lg:col-span-9">
                   <ProjectCard project={project} index={0} large />
                 </div>
               </div>

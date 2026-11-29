@@ -13,6 +13,7 @@ const line = { hidden: { y: '105%' }, show: { y: '0%', transition: { duration: 0
 
 export function HomeHero() {
   const ref = useRef<HTMLElement>(null);
+  const rectRef = useRef<DOMRect | null>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
   const imageY = useTransform(scrollYProgress, [0, 1], ['0%', '14%']);
@@ -21,24 +22,42 @@ export function HomeHero() {
   const px = useSpring(useMotionValue(0), { stiffness: 70, damping: 20 });
   const py = useSpring(useMotionValue(0), { stiffness: 70, damping: 20 });
 
+  const onEnter = (e: PointerEvent<HTMLDivElement>) => {
+    if (reduce || e.pointerType !== 'mouse') return;
+    rectRef.current = e.currentTarget.getBoundingClientRect();
+  };
+
   const onMove = (e: PointerEvent<HTMLDivElement>) => {
     if (reduce || e.pointerType !== 'mouse') return;
-    const rect = e.currentTarget.getBoundingClientRect();
+    const rect = rectRef.current ?? (rectRef.current = e.currentTarget.getBoundingClientRect());
     px.set(((e.clientX - rect.left) / rect.width - 0.5) * -18);
     py.set(((e.clientY - rect.top) / rect.height - 0.5) * -12);
+  };
+
+  const onLeave = () => {
+    rectRef.current = null;
   };
 
   return (
     <section ref={ref} aria-labelledby="hero-title" className="bg-canvas p-2 sm:p-3 md:p-4">
       <div
+        onPointerEnter={onEnter}
         onPointerMove={onMove}
+        onPointerLeave={onLeave}
         className="relative isolate flex min-h-[calc(100svh-1rem)] items-center overflow-hidden rounded-[20px] bg-wine-deep pb-8 pt-20 sm:min-h-[calc(100svh-1.5rem)] sm:rounded-[22px] sm:pb-12 sm:pt-24 md:min-h-[min(calc(100svh-2rem),900px)] md:rounded-frame md:pb-12 md:pt-24 xl:min-h-[min(calc(100svh-2rem),960px)] xl:pb-16 xl:pt-28">
         <motion.div style={{ y: reduce ? 0 : imageY }} className="absolute -inset-y-10 inset-x-0 -z-20">
           <motion.img
             src={homeImages.hero}
+            srcSet={`${homeImages.heroMobile} 860w, ${homeImages.hero} 1376w`}
+            sizes="100vw"
+            width={1376}
+            height={768}
+            loading="eager"
+            decoding="async"
+            {...({ fetchpriority: 'high' } as object)}
             alt=""
             style={{ x: px, y: py }}
-            initial={reduce ? false : { opacity: 0, scale: 1.06 }}
+            initial={false}
             animate={{ opacity: 1, scale: 1.04 }}
             transition={{ duration: 0.3, ease: easeOut }}
             className="h-full w-full object-cover object-[72%_center]"
@@ -52,7 +71,7 @@ export function HomeHero() {
         <motion.div
           style={reduce ? undefined : { y: contentY, opacity: contentOpacity }}
           className="relative mx-auto w-full max-w-[1400px] px-5 sm:px-10 md:px-16">
-          <motion.div variants={container} initial={reduce ? false : 'hidden'} animate="show" className="max-w-[640px]">
+          <motion.div variants={container} initial={false} animate="show" className="max-w-[640px]">
             <motion.p
               variants={fade}
               className="font-display text-2xl font-bold italic lowercase leading-none tracking-tight text-white min-[360px]:text-3xl sm:text-4xl lg:text-[2.5rem] xl:text-5xl">

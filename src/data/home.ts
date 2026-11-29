@@ -1,16 +1,17 @@
 import type { Difference, FeaturedTestimonial, Industry, Principle, ShowcaseService } from '../types/content';
 
 export const homeImages = {
-  hero: "/26aaea80-a4e2-4a84-97f6-73f7a6ac4706.jpg",
-  about: "/home-about-red.jpg",
-  demo: "/99aa5152-cd01-4e6b-9d56-3aa927e5c512.jpg",
-  work: "/7684d2df-3013-4b28-8e86-3033bcf76a4f.jpg",
-  abstract: "/9397414e-1bd5-4ccc-9b3e-e1f38dd6593b.jpg",
-  aiMedia: "/6ea8e966-7a29-49e1-862c-e99361faf03f.jpg",
-  fashion: "/8b9ee339-45ac-4bcf-bba0-513250b6f5da.jpg",
-  hospitality: "/home-hospitality-red.jpg",
-  fitness: "/ce031581-7827-446a-8384-35b957ad3432.jpg",
-  mobility: "/home-mobility-red.jpg"
+  hero: "/26aaea80-a4e2-4a84-97f6-73f7a6ac4706.webp",
+  heroMobile: "/26aaea80-a4e2-4a84-97f6-73f7a6ac4706-sm.webp",
+  about: "/home-about-red.webp",
+  demo: "/99aa5152-cd01-4e6b-9d56-3aa927e5c512.webp",
+  work: "/7684d2df-3013-4b28-8e86-3033bcf76a4f.webp",
+  abstract: "/9397414e-1bd5-4ccc-9b3e-e1f38dd6593b.webp",
+  aiMedia: "/6ea8e966-7a29-49e1-862c-e99361faf03f.webp",
+  fashion: "/8b9ee339-45ac-4bcf-bba0-513250b6f5da.webp",
+  hospitality: "/home-hospitality-red.webp",
+  fitness: "/ce031581-7827-446a-8384-35b957ad3432.webp",
+  mobility: "/home-mobility-red.webp"
 };
 
 export const aboutStatement =
